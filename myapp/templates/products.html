@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Products</title>
+</head>
+<body>
+
+    <h1>Biashara Manager - Products</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Buying Price</th>
+                <th>Selling Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product in products %}
+            <td>{{ product.product_name }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.buying_price }}</td>
+            <td>{{ product.selling_price }}</td>
+            <td>
+    <a href="{% url 'edit_product' product.id %}">Edit</a>
+    <a href="{% url 'delete_product' product.id %}">Delete</a>
+</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No products available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <a href="/add-product/">Add New Product</a>
+
+</body>
+</html>
