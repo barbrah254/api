@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Sale | Biashara Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7f4;
+            color: #333;
+        }
+
+        header {
+            background: #166534;
+            color: white;
+            padding: 25px 35px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            background: #14532d;
+            padding: 15px 35px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #bbf7d0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-card h2 {
+            color: #166534;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #15803d;
+            box-shadow: 0 0 4px rgba(21,128,61,0.2);
+        }
+
+        .sale-btn {
+            width: 100%;
+            padding: 14px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .sale-btn:hover {
+            background: #166534;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #166534;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            header, nav {
+                padding: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px 8px 6px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Biashara Manager</h1>
+    <p>Agrovet Inventory & Business Management</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/products/">Products</a>
+    <a href="/add-product/">Add Product</a>
+    <a href="/low-stock/">Low Stock</a>
+    <a href="/record-sale/">Record Sale</a>
+    <a href="{% url 'profit_loss' %}">Profit &amp; Loss</a>
+</nav>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h2>Record a Sale</h2>
+
+        <p class="subtitle">
+            Select a product and enter the quantity sold to update your inventory.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="sale-btn">
+                Complete Sale
+            </button>
+        </form>
+
+        <a href="/dashboard/" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Biashara Manager | Agrovet Management System
+</footer>
+
+</body>
+</html>

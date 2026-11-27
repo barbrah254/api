@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales History - Biashara Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background: #166534;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        nav {
+            background: #14532d;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #166534;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f1;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Biashara Manager</h1>
+    <p>Sales History</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/products/">Products</a>
+    <a href="/add-product/">Add Product</a>
+    <a href="/low-stock/">Low Stock</a>
+    <a href="/record-sale/">Record Sale</a>
+    <a href="/sales-history/">Sales History</a>
+    <a href="{% url 'profit_loss' %}">Profit &amp; Loss</a>
+</nav>
+
+<div class="container">
+    <h2>All Recorded Sales</h2>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Quantity Sold</th>
+            <th>Total Amount (KSh)</th>
+            <th>Date Sold</th>
+        </tr>
+
+        {% for sale in sales %}
+        <tr>
+            <td>{{ sale.product.product_name }}</td>
+            <td>{{ sale.quantity_sold }}</td>
+            <td>{{ sale.total_amount }}</td>
+            <td>{{ sale.get_payment_method_display }}</td>
+            <td>{{ sale.date_sold|date:"d M Y, h:i A" }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">No sales have been recorded yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+
+</body>
+</html>

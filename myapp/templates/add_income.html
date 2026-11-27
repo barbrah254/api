@@ -1,0 +1,42 @@
+
+<div class="container" style="max-width: 600px; margin: 40px auto;">
+    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+
+        <h2 style="color: #198754;">Record Other Income</h2>
+
+        <p style="color: #666;">
+            Record money received from sources other than product sales.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div style="margin-bottom: 15px;">
+                {{ form.income_name.label_tag }}
+                {{ form.income_name }}
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                {{ form.amount.label_tag }}
+                {{ form.amount }}
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                {{ form.description.label_tag }}
+                {{ form.description }}
+            </div>
+
+            <button type="submit"
+                    style="background: #198754; color: white; padding: 12px 20px; border: none; border-radius: 6px;">
+                Save Income
+            </button>
+
+            <a href="/dashboard/"
+               style="margin-left: 10px; text-decoration: none;">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+

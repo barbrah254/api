@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Stock | Biashara Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7f4;
+            color: #333;
+        }
+
+        header {
+            background: #166534;
+            color: white;
+            padding: 25px 35px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            background: #14532d;
+            padding: 15px 35px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #bbf7d0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 {
+            color: #166534;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+        }
+
+        .alert-card {
+            background: #fff;
+            padding: 20px;
+            border-left: 5px solid #dc2626;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .alert-card h3 {
+            color: #b91c1c;
+            margin-top: 0;
+        }
+
+        .table-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #166534;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f0fdf4;
+        }
+
+        .low-badge {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 18px;
+            background: #15803d;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #166534;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                margin: 15px;
+                padding: 10px;
+            }
+
+            header, nav {
+                padding: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px 8px 6px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Biashara Manager</h1>
+    <p>Agrovet Inventory & Business Management</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/products/">Products</a>
+    <a href="/add-product/">Add Product</a>
+    <a href="/low-stock/">Low Stock</a>
+    <a href="/record-sale/">Record Sale</a>
+    <a href="{% url 'profit_loss' %}">Profit &amp; Loss</a>
+</nav>
+
+<div class="container">
+
+    <div class="page-title">
+        <h2>Low Stock Monitoring</h2>
+        <p class="subtitle">
+            Monitor products that need replenishment.
+        </p>
+    </div>
+
+    <div class="alert-card">
+        <h3>Stock Alert!</h3>
+        <p>
+            The following products have reached their low-stock limits.
+            Consider restocking them to avoid running out.
+        </p>
+    </div>
+
+    <div class="table-card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Available Quantity</th>
+                    <th>Stock Limit</th>
+                    <th>Buying Price (KSh)</th>
+                    <th>Selling Price (KSh)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.product_name }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>{{ product.low_stock_limit }}</td>
+                    <td>{{ product.buying_price }}</td>
+                    <td>{{ product.selling_price }}</td>
+                    <td>
+                        <span class="low-badge">Low Stock</span>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Great news! No products are currently running low.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="/dashboard/" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<footer>
+    &copy; 2026 Biashara Manager | Agrovet Management System
+</footer>
+
+</body>
+</html>

@@ -1,24 +1,309 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Biashara Manager</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biashara Manager | Agrovet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f2;
+            color: #1f2937;
+        }
+
+        /* Navigation */
+        nav {
+            background: #14532d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            font-size: 24px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #bbf7d0;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #166534, #15803d);
+            color: white;
+            padding: 75px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #dcfce7;
+        }
+
+        .hero-buttons {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #166534;
+        }
+
+        .btn-secondary {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .hero-icon {
+            font-size: 110px;
+        }
+
+        /* Services */
+        .services {
+            padding: 55px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #14532d;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #6b7280;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #166534;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #dcfce7;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-icon {
+                font-size: 70px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome to Biashara Manager</h1>
-
-    <p>Manage your business easily with our system.</p>
-
-    <h2>Our Services</h2>
+<!-- Navigation -->
+<nav>
+    <h2>🌱 Biashara Manager</h2>
 
     <ul>
-        <li>Product Management</li>
-        <li>Stock Management</li>
-        <li>Sales Management</li>
-        <li>Expense Management</li>
-        <li>M-Pesa Payments</li>
+        <li><a href="/">Home</a></li>
+        <li><a href="{% url 'products' %}">Products</a></li>
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'add_product' %}">Add Product</a></li>
+        <li><a href="{% url 'record_sale' %}">Record Sale</a></li>
+        <li><a href="{% url 'sales_history' %}">Sales History</a></li>
+        <li><a href="{% url 'low_stock' %}">Low Stock</a></li>
+        <li><a href="{% url 'profit_loss' %}">Profit &amp; Loss</a></li>
     </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="hero-text">
+        <h1>Welcome to Biashara Manager</h1>
+
+        <p>
+            Your smart agrovet business management solution.
+            Manage agricultural products, monitor stock,
+            organize inventory and keep your business running efficiently.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'products' %}" class="btn btn-primary">
+                View Products
+            </a>
+
+            <a href="{% url 'add_product' %}" class="btn btn-secondary">
+                + Add New Product
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-icon">
+        🌾
+    </div>
+
+</section>
+
+<!-- Services Section -->
+<section class="services">
+
+    <div class="section-title">
+        <h2>Manage Your Agrovet</h2>
+        <p>Everything you need to manage your agricultural shop in one place.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🌱</div>
+            <h3>Product Management</h3>
+            <p>Add, update, view and manage seeds, fertilizers,
+            pesticides, animal feeds and other agrovet products.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Stock Management</h3>
+            <p>Monitor available inventory and keep track
+            of products running low.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💰</div>
+            <h3>Sales Management</h3>
+            <p>Organize sales transactions and keep track
+            of your business income.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚠️</div>
+            <h3>Low Stock Alerts</h3>
+            <p>Identify products that need restocking
+            before they run out.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>M-Pesa Payments</h3>
+            <p>Our planned mobile payment feature will support
+            convenient customer payments.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Business Monitoring</h3>
+            <p>Build a better understanding of your stock,
+            sales and business performance.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 Biashara Manager | Agrovet Management System</p>
+    <p style="margin-top: 8px;">Supporting farmers. Empowering agribusiness.</p>
+</footer>
 
 </body>
 </html>

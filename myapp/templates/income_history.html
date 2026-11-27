@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Income History | Biashara Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #198754;
+        }
+
+        .btn {
+            background: #198754;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #198754;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Other Income History</h2>
+
+        <a href="/add-income/" class="btn">
+            + Record Income
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Income Name</th>
+                <th>Amount (KSh)</th>
+                <th>Description</th>
+                <th>Date Recorded</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for income in incomes %}
+            <tr>
+                <td>{{ income.income_name }}</td>
+                <td>{{ income.amount }}</td>
+                <td>{{ income.description|default:"—" }}</td>
+                <td>{{ income.date_added|date:"d M Y, H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="empty">
+                    No income records have been added yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+
+    <a href="/dashboard/" style="text-decoration: none;">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
